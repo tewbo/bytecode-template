@@ -19,7 +19,7 @@ public class Main {
             Report report = MetricsCalculator.calculate(JarClassReader.read(jarPath));
             print(report);
             JsonMapper.builder().disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY).build()
-                    .writerWithDefaultPrettyPrinter().writeValue(new File(reportPath), report);
+                    .writeValue(new File(reportPath), report);
             System.out.println("JSON report: " + reportPath);
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
